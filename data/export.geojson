@@ -1,0 +1,685 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-05-04T06:31:02Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1719040655",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "New Medicine Teyao Store"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6227925,
+          45.7685678
+        ]
+      },
+      "id": "node/1719040655"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1719040657",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Dadetang Drug Store"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6224565,
+          45.767871
+        ]
+      },
+      "id": "node/1719040657"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3387036380",
+        "amenity": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.0694943,
+          45.0558118
+        ]
+      },
+      "id": "node/3387036380"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4464719695",
+        "amenity": "school",
+        "education": "school",
+        "name:en": "yinpeng school",
+        "name:zh": "yinpeng school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6234315,
+          45.7256084
+        ]
+      },
+      "id": "node/4464719695"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4464720294",
+        "amenity": "school",
+        "education": "school",
+        "name:en": "yingpheng room",
+        "name:zh": "yingpheng room"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6194501,
+          45.7208854
+        ]
+      },
+      "id": "node/4464720294"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4464720590",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "physical examination"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6376034,
+          45.7620701
+        ]
+      },
+      "id": "node/4464720590"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5593461521",
+        "amenity": "hospital",
+        "name:en": "The Fifth Hospital of Harbin"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6535515,
+          45.7095832
+        ]
+      },
+      "id": "node/5593461521"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5611401486",
+        "amenity": "school",
+        "name": "源源外语"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6942475,
+          45.7433261
+        ]
+      },
+      "id": "node/5611401486"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6327452495",
+        "amenity": "university",
+        "education": "university",
+        "name": "哈尔滨师范大学（江北校区）"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5534588,
+          45.8680502
+        ]
+      },
+      "id": "node/6327452495"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6622279672",
+        "amenity": "school",
+        "name": "109中学"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.7625176,
+          45.7229628
+        ]
+      },
+      "id": "node/6622279672"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6622279674",
+        "amenity": "school",
+        "name": "幸福中心小学"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.7709699,
+          45.7199985
+        ]
+      },
+      "id": "node/6622279674"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7088513495",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6135648,
+          45.7704649
+        ]
+      },
+      "id": "node/7088513495"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7090402416",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6287332,
+          45.6934687
+        ]
+      },
+      "id": "node/7090402416"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7090420842",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name:en": "He Tai Medicine"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6061869,
+          45.7634128
+        ]
+      },
+      "id": "node/7090420842"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7090425832",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6272634,
+          45.7011037
+        ]
+      },
+      "id": "node/7090425832"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7094209339",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.602118,
+          45.7488218
+        ]
+      },
+      "id": "node/7094209339"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8385907644",
+        "addr:city": "哈尔滨市",
+        "addr:district": "道里区",
+        "addr:province": "黑龙江省",
+        "addr:street": "通达街",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "哈尔滨妇产医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5982204,
+          45.7454011
+        ]
+      },
+      "id": "node/8385907644"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9951926084",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "糖厂医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.8335507,
+          45.7035076
+        ]
+      },
+      "id": "node/9951926084"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10558640809",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "哈尔滨医科大学附属第一医院（大桥院区）",
+        "name:en": "First Affiliated Hospital of Harbin Medical University (Daqiao Branch)",
+        "name:zh": "哈尔滨医科大学附属第一医院（大桥院区）",
+        "name:zh-Hans": "哈尔滨医科大学附属第一医院（大桥院区）",
+        "name:zh-Hant": "哈爾濱醫科大學附屬第一醫院（大橋院區）",
+        "operator": "哈尔滨医科大学",
+        "operator:type": "university",
+        "operator:wikidata": "Q10921986",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5955834,
+          45.752875
+        ]
+      },
+      "id": "node/10558640809"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10558640826",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "综合性创伤救治中心",
+        "name:zh": "综合性创伤救治中心",
+        "name:zh-Hans": "综合性创伤救治中心",
+        "name:zh-Hant": "綜合性創傷救治中心",
+        "operator": "哈尔滨医科大学",
+        "operator:type": "government",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5496646,
+          45.7208433
+        ]
+      },
+      "id": "node/10558640826"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11210800709",
+        "amenity": "university",
+        "name": "哈尔滨工业大学空间环境地面模拟装置"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.4573103,
+          45.8050794
+        ]
+      },
+      "id": "node/11210800709"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11918988980",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name:ru": "Аптека"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6141618,
+          45.7663048
+        ]
+      },
+      "id": "node/11918988980"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12199172877",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "东来医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6326655,
+          45.7769446
+        ]
+      },
+      "id": "node/12199172877"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12376854423",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.643518,
+          46.046384
+        ]
+      },
+      "id": "node/12376854423"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12482345534",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "哈药健康大药房（南直路店）"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.7005439,
+          45.7637196
+        ]
+      },
+      "id": "node/12482345534"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12482345535",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "人民同泰药店(药六店)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.7021184,
+          45.7630684
+        ]
+      },
+      "id": "node/12482345535"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13609581194",
+        "amenity": "school",
+        "education": "school",
+        "name": "东北林业大学7号门"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.625278,
+          45.7145032
+        ]
+      },
+      "id": "node/13609581194"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13647228963",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "哈尔滨商业大学校医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.5527082,
+          45.8125544
+        ]
+      },
+      "id": "node/13647228963"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13650180517",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "同仁医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.3094791,
+          45.3616824
+        ]
+      },
+      "id": "node/13650180517"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13657838446",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "武警医院",
+        "official_name": "中国人民武装警察部队黑龙江省总队医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.592952,
+          45.7379207
+        ]
+      },
+      "id": "node/13657838446"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13664971762",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "昌盛社区卫生服务中心"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.3058845,
+          45.3670624
+        ]
+      },
+      "id": "node/13664971762"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13669251622",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "哈尔滨市双城区永和街道建工村卫生所"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.2838936,
+          45.4018438
+        ]
+      },
+      "id": "node/13669251622"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13713773086",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "奋斗社区卫生服务中心"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.3105344,
+          45.3595354
+        ]
+      },
+      "id": "node/13713773086"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13719016536",
+        "alt_name": "三门诊",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "双城区骨伤科医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.303242,
+          45.3631565
+        ]
+      },
+      "id": "node/13719016536"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13739481122",
+        "amenity": "school",
+        "education": "school",
+        "name": "阿城区龙涤小学校"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.9348107,
+          45.554488
+        ]
+      },
+      "id": "node/13739481122"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13739481123",
+        "amenity": "school",
+        "education": "school",
+        "name": "阿城区龙涤中学校",
+        "short_name": "龙涤高中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.9335352,
+          45.5541987
+        ]
+      },
+      "id": "node/13739481123"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13739839009",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "阿城骨伤医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.9638908,
+          45.5330125
+        ]
+      },
+      "id": "node/13739839009"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13747515675",
+        "amenity": "school",
+        "education": "school",
+        "name": "哈尔滨市金河小学校"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.9874929,
+          45.5469779
+        ]
+      },
+      "id": "node/13747515675"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13751884380",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "第三社会福利院卫生所"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.967354,
+          45.5318119
+        ]
+      },
+      "id": "node/13751884380"
+    }
+  ]
+}

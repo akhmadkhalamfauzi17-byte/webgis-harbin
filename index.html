@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harbin WebGIS — Education & Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        /* ===== CSS Variables for Theming ===== */
+        :root {
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.6);
+            --border: rgba(71, 85, 105, 0.4);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --edu: #a78bfa;
+            --health: #22d3ee;
+            --glass-blur: 20px;
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --card: rgba(255, 255, 255, 0.65);
+            --border: rgba(203, 213, 225, 0.6);
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        /* ===== Reset ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        /* ===== Glassmorphism Base ===== */
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== Dark Mode Toggle ===== */
+        #theme-toggle {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            color: var(--text);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== Filter Panel ===== */
+        #filters {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            width: 240px;
+            padding: 20px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        #filters h2 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .cat-group {
+            margin-bottom: 14px;
+        }
+
+        .cat-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .cat-title:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="light"] .cat-title:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .cat-title .emoji {
+            font-size: 15px;
+        }
+
+        .cat-title .count {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+        }
+
+        [data-theme="light"] .cat-title .count {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .sub-items {
+            padding-left: 12px;
+            margin-top: 4px;
+        }
+
+        .sub-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 500;
+            transition: background 0.15s;
+            user-select: none;
+        }
+
+        .sub-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        [data-theme="light"] .sub-row:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Custom Checkbox */
+        .chk {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--muted);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .chk:checked {
+            background: var(--edu);
+            border-color: var(--edu);
+        }
+
+        .chk:checked::after {
+            content: '✓';
+            position: absolute;
+            top: -2px;
+            left: 1.5px;
+            font-size: 11px;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .chk.cyan:checked {
+            background: var(--health);
+            border-color: var(--health);
+        }
+
+        /* Color Dot Indicator */
+        .color-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== Legend ===== */
+        #legend {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            z-index: 1000;
+            padding: 16px 20px;
+            min-width: 165px;
+        }
+
+        #legend h3 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 0;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .legend-label {
+            flex: 1;
+        }
+
+        /* ===== Loading Overlay ===== */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        #loading.done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(148, 163, 184, 0.15);
+            border-top-color: var(--edu);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #loading p {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* ===== Popup Styling ===== */
+        .leaflet-popup-content-wrapper {
+            background: var(--card) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            color: var(--text) !important;
+            border-radius: 14px !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3) !important;
+            padding: 0 !important;
+        }
+
+        .leaflet-popup-tip {
+            background: var(--card) !important;
+        }
+
+        .leaflet-popup-content {
+            margin: 0 !important;
+            width: 200px !important;
+        }
+
+        .popup-inner {
+            padding: 14px 16px;
+        }
+
+        .popup-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .popup-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .popup-type.edu {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--edu);
+        }
+
+        .popup-type.health {
+            background: rgba(34, 211, 238, 0.15);
+            color: var(--health);
+        }
+
+        /* ===== Tooltip ===== */
+        .leaflet-tooltip {
+            background: var(--card) !important;
+            backdrop-filter: blur(12px) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 8px !important;
+            padding: 4px 12px !important;
+            font-size: 11px !important;
+            font-family: 'Inter', sans-serif !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .leaflet-tooltip-top::before {
+            border-top-color: var(--card) !important;
+        }
+
+        /* ===== Leaflet Controls ===== */
+        .leaflet-control-zoom a {
+            background: var(--card) !important;
+            backdrop-filter: blur(12px) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        .leaflet-control-zoom a:hover {
+            background: rgba(167, 139, 250, 0.12) !important;
+        }
+
+        .leaflet-control-scale-line {
+            background: var(--card) !important;
+            backdrop-filter: blur(8px) !important;
+            color: var(--muted) !important;
+            border-color: var(--border) !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            #filters {
+                width: 210px;
+                left: 10px;
+                top: 10px;
+                padding: 16px;
+            }
+
+            #legend {
+                bottom: 12px;
+                right: 10px;
+                padding: 12px 16px;
+            }
+
+            #theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 38px;
+                height: 38px;
+                font-size: 17px;
+            }
+        }
+
+        #filters::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #filters::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Loading Harbin facilities…</p>
+    </div>
+
+    <button id="theme-toggle" title="Toggle Dark/Light Mode">🌙</button>
+
+    <div id="filters" class="glass">
+        <h2>Layers</h2>
+
+        <div class="cat-group">
+            <div class="cat-title">
+                <span class="emoji">📘</span>
+                <span>Education</span>
+                <span class="count" id="cnt-edu">0</span>
+            </div>
+            <div class="sub-items">
+                <label class="sub-row">
+                    <input type="checkbox" class="chk" data-type="school" checked>
+                    <span class="color-dot" style="background: #8b5cf6;"></span> School
+                </label>
+                <label class="sub-row">
+                    <input type="checkbox" class="chk" data-type="university" checked>
+                    <span class="color-dot" style="background: #ec4899;"></span> University
+                </label>
+            </div>
+        </div>
+
+        <div class="cat-group">
+            <div class="cat-title">
+                <span class="emoji">🩺</span>
+                <span>Healthcare</span>
+                <span class="count" id="cnt-health">0</span>
+            </div>
+            <div class="sub-items">
+                <label class="sub-row">
+                    <input type="checkbox" class="chk cyan" data-type="hospital" checked>
+                    <span class="color-dot" style="background: #ef4444;"></span> Hospital
+                </label>
+                <label class="sub-row">
+                    <input type="checkbox" class="chk cyan" data-type="clinic" checked>
+                    <span class="color-dot" style="background: #f97316;"></span> Clinic
+                </label>
+                <label class="sub-row">
+                    <input type="checkbox" class="chk cyan" data-type="pharmacy" checked>
+                    <span class="color-dot" style="background: #10b981;"></span> Pharmacy
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div id="legend" class="glass">
+        <h3>Legend</h3>
+        <div class="legend-row">
+            <span class="color-dot" style="background: #8b5cf6;"></span>
+            <span class="legend-label">School</span>
+        </div>
+        <div class="legend-row">
+            <span class="color-dot" style="background: #ec4899;"></span>
+            <span class="legend-label">University</span>
+        </div>
+        <div class="legend-row">
+            <span class="color-dot" style="background: #ef4444;"></span>
+            <span class="legend-label">Hospital</span>
+        </div>
+        <div class="legend-row">
+            <span class="color-dot" style="background: #f97316;"></span>
+            <span class="legend-label">Clinic</span>
+        </div>
+        <div class="legend-row">
+            <span class="color-dot" style="background: #10b981;"></span>
+            <span class="legend-label">Pharmacy</span>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        const CENTER = [45.75, 126.65];
+        const ZOOM = 11;
+        const DATA_URL = 'data/export.geojson';
+        const BOUNDARY_URL = 'data/harbin_boundary.geojson';
+
+        const TILES = {
+            dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+            light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+        };
+
+        const FACILITY_CONFIG = {
+            school: { color: '#8b5cf6', group: 'edu', label: 'School' },
+            university: { color: '#ec4899', group: 'edu', label: 'University' },
+            hospital: { color: '#ef4444', group: 'health', label: 'Hospital' },
+            clinic: { color: '#f97316', group: 'health', label: 'Clinic' },
+            pharmacy: { color: '#10b981', group: 'health', label: 'Pharmacy' }
+        };
+
+        let map, tileLayer;
+        const markersByType = { school: [], university: [], hospital: [], clinic: [], pharmacy: [] };
+
+        map = L.map('map', {
+            center: CENTER,
+            zoom: ZOOM,
+            zoomControl: true,
+            maxBounds: [[44.5, 125.0], [47.0, 128.0]],
+            maxBoundsViscosity: 0.7,
+            preferCanvas: true
+        });
+
+        const savedTheme = localStorage.getItem('harbin-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+        tileLayer = L.tileLayer(TILES[savedTheme], {
+            attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://osm.org/copyright">OSM</a>',
+            maxZoom: 19,
+            subdomains: 'abcd'
+        }).addTo(map);
+
+        applyTheme(savedTheme);
+
+        L.control.scale({ position: 'bottomleft', metric: true, imperial: false }).addTo(map);
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            localStorage.setItem('harbin-theme', theme);
+            document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+            if (tileLayer) tileLayer.setUrl(TILES[theme]);
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const current = document.documentElement.dataset.theme;
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        /* ==========================================================
+           LOAD BOUNDARY (GARIS BATAS HARBIN MENYALA)
+        ========================================================== */
+        fetch(BOUNDARY_URL)
+            .then(res => {
+                if (!res.ok) throw new Error('Boundary file not found');
+                return res.json();
+            })
+            .then(data => {
+                L.geoJSON(data, {
+                    style: {
+                        color: '#f43f5e',      // Warna garis merah muda/rose yang menyala
+                        weight: 4,             // Garis tebal dan tegas
+                        dashArray: '10, 10',   // Efek garis putus-putus
+                        fillColor: '#8b5cf6',  // Warna dasar khusus untuk area Harbin
+                        fillOpacity: 0.08,     // Memberi efek "highlight" transparan pada wilayah Harbin
+                        interactive: false     // Agar area bisa di-klik tembus ke marker
+                    }
+                }).addTo(map);
+            })
+            .catch(err => {
+                console.error("Garis batas gagal dimuat", err);
+                alert("⚠️ Gagal memuat garis batas! Pastikan file harbin_boundary.geojson sudah benar-benar ada di dalam folder data/.");
+            });
+
+        /* ==========================================================
+           LIGHTWEIGHT SVG ICON FACTORY
+        ========================================================== */
+        function createColorIcon(color) {
+            const svgIcon = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${color}" width="28px" height="28px">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>`;
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+            return L.icon({
+                iconUrl: iconUrl,
+                iconSize: [28, 28],
+                iconAnchor: [14, 28],
+                popupAnchor: [0, -28]
+            });
+        }
+
+        function buildPopup(props, facilityType) {
+            const config = FACILITY_CONFIG[facilityType];
+            const name = props.name || 'Unnamed Facility';
+            const groupClass = config.group === 'edu' ? 'edu' : 'health';
+
+            return `
+                <div class="popup-inner">
+                    <div class="popup-name">${name}</div>
+                    <span class="popup-type ${groupClass}">
+                        Type: ${config.label}
+                    </span>
+                </div>`;
+        }
+
+        function getLatLng(feature) {
+            const geom = feature.geometry;
+            if (geom.type === 'Point') {
+                return L.latLng(geom.coordinates[1], geom.coordinates[0]);
+            }
+            if (geom.type === 'Polygon' && geom.coordinates[0]) {
+                const ring = geom.coordinates[0];
+                let lat = 0, lng = 0;
+                ring.forEach(c => { lng += c[0]; lat += c[1]; });
+                return L.latLng(lat / ring.length, lng / ring.length);
+            }
+            return null;
+        }
+
+        function classifyFeature(properties) {
+            if (!properties) return null;
+            const amenity = (properties.amenity || '').toLowerCase();
+            if (['school', 'university', 'hospital', 'clinic', 'pharmacy'].includes(amenity)) return amenity;
+
+            const hc = (properties.healthcare || '').toLowerCase();
+            if (['hospital', 'clinic', 'pharmacy'].includes(hc)) return hc;
+            return null;
+        }
+
+        /* ==========================================================
+           LOAD DATA TITIK FASILITAS
+        ========================================================== */
+        fetch(DATA_URL)
+            .then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status + ' — file not found');
+                return response.json();
+            })
+            .then(geojson => {
+                const boundsArr = [];
+                let eduTotal = 0, healthTotal = 0;
+
+                geojson.features.forEach(feature => {
+                    const type = classifyFeature(feature.properties);
+                    if (!type) return;
+
+                    const latlng = getLatLng(feature);
+                    if (!latlng) return;
+
+                    boundsArr.push(latlng);
+                    const config = FACILITY_CONFIG[type];
+
+                    if (config.group === 'edu') eduTotal++;
+                    else healthTotal++;
+
+                    const marker = L.marker(latlng, {
+                        icon: createColorIcon(config.color),
+                        riseOnHover: true
+                    });
+
+                    marker.bindPopup(buildPopup(feature.properties, type), { maxWidth: 220 });
+
+                    if (feature.properties.name) {
+                        marker.bindTooltip(feature.properties.name, { direction: 'top', offset: [0, -28] });
+                    }
+
+                    markersByType[type].push(marker);
+
+                    // Titik langsung ditambahkan ke peta (tidak lagi pakai cluster)
+                    marker.addTo(map);
+                });
+
+                document.getElementById('cnt-edu').textContent = eduTotal;
+                document.getElementById('cnt-health').textContent = healthTotal;
+
+                if (boundsArr.length > 0) {
+                    map.fitBounds(L.latLngBounds(boundsArr), { padding: [60, 60], maxZoom: 13 });
+                }
+
+                document.getElementById('loading').classList.add('done');
+            })
+            .catch(error => {
+                document.getElementById('loading').classList.add('done');
+                alert('⚠️ Failed to load data.\n\n' + error.message + '\n\nMake sure to use Live Server.');
+            });
+
+        /* ==========================================================
+           FILTER LOGIC
+        ========================================================== */
+        document.querySelectorAll('#filters input[data-type]').forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                const type = this.dataset.type;
+                const markers = markersByType[type];
+                if (!markers) return;
+
+                markers.forEach(marker => {
+                    if (this.checked) {
+                        if (!map.hasLayer(marker)) marker.addTo(map);
+                    } else {
+                        if (map.hasLayer(marker)) map.removeLayer(marker);
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+
+</html>
